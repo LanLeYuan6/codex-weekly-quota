@@ -1,0 +1,6 @@
+interface:
+  display_name: "持续任务周额度控制"
+  short_description: "持续任务开始时查看周额度并询问预算，按预留比例和时间安排工作"
+  default_prompt: "使用 $weekly-quota 查看本周剩余额度，先问我这次持续任务的使用要求，再按我的回答推进。"
+policy:
+  allow_implicit_invocation: true
