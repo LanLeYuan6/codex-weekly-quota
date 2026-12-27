@@ -1,4 +1,4 @@
-# Codex Weekly Quota
+# Codex Weekly Quota｜持续任务周额度管理与自动调速
 
 [English](README.en.md) · [技能说明](weekly-quota/SKILL.md) · [预算计算](weekly-quota/scripts/plan.mjs) · [测试](weekly-quota.test.mjs)
 
