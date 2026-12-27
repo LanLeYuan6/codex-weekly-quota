@@ -1,8 +1,38 @@
 # Codex Weekly Quota｜持续任务周额度管理与自动调速
 
-[English](README.en.md) · [技能说明](weekly-quota/SKILL.md) · [预算计算](weekly-quota/scripts/plan.mjs) · [测试](weekly-quota.test.mjs)
+[English](README.en.md) · [Skills.sh](https://www.skills.sh/lanleyuan6/codex-weekly-quota/weekly-quota) · [技能说明](weekly-quota/SKILL.md) · [预算计算](weekly-quota/scripts/plan.mjs) · [测试](weekly-quota.test.mjs)
 
 在 Codex 持续任务开始时查看周额度，先问你这次打算用多少，再决定每批做多少、什么时候休息，以及何时保留进度并停下。
+
+## 一键安装
+
+需要能读取周额度的 Codex 桌面端。下面两种方式任选一种。
+
+### 当前项目手动调用
+
+在项目目录使用 [Skills.sh](https://www.skills.sh/lanleyuan6/codex-weekly-quota/weekly-quota) 的 CLI 安装，需要 Node.js 22.20 或以上版本和 npx。
+
+```sh
+npx --yes skills@1.12.2 add LanLeYuan6/codex-weekly-quota --skill weekly-quota -a codex -y
+```
+
+重新打开项目，在新对话里试试 `$weekly-quota 查看本周余额和重置时间`。此命令只安装到当前项目，不启用跨项目自动提问。
+
+### 自动提问
+
+想让每个项目的新持续任务都先问预算，可以在空目录用下面这条命令。需要 Git、Node.js 18 或以上版本和支持 `&&` 的终端。它会安装用户级技能，并在用户级 `AGENTS.md` 加入[启动规则](setup.mjs)。
+
+```sh
+git clone https://github.com/LanLeYuan6/codex-weekly-quota.git && cd codex-weekly-quota && node setup.mjs install && node setup.mjs enable
+```
+
+新开对话，开启 **∞ 持续模式**，发出第一条任务消息。若已给出预算，会直接按要求推进。已用仓库脚本安装的用户只需在仓库目录运行 `node setup.mjs enable`。其他安装方式和关闭方法见[安装说明](#安装)。
+
+## 24 秒演示
+
+给明天留 20%，让 Codex 在 4 小时内均匀推进。视频使用模拟读数。[单独打开 MP4](https://github.com/user-attachments/assets/6229d516-e9a9-4275-ab66-e2f12b38f218)
+
+https://github.com/user-attachments/assets/6229d516-e9a9-4275-ab66-e2f12b38f218
 
 > **一次典型的开工对话**（模拟数据）
 >
@@ -15,7 +45,7 @@
 
 ## 安装
 
-适用于能读取周额度的 Codex 桌面环境。需要 Node.js 18 或更高版本，无第三方运行依赖。桌面端调用示例使用 macOS 或 Linux 的 shell。
+如果不使用 Git，也可以下载 ZIP 后安装用户级技能。仓库内的安装脚本需要 Node.js 18 或更高版本，无第三方运行依赖。桌面端调用示例使用 macOS 或 Linux 的 shell。
 
 1. 从 GitHub 的 **Code → Download ZIP** 下载并解压，或将仓库克隆到本机。
 2. 在包含 `setup.mjs` 的目录运行以下命令。
